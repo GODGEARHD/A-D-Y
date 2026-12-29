@@ -1,102 +1,95 @@
-![A-D-Y Logo](https://i.ibb.co/FXgH2G3/LOGO-ADY.png)
 # A-D-Y
-Advanced Development auxiliarY (aka A-D-Y) for integration with the SAO Utils app
 
--------------------------------------------------------------------------------------------------------------------
+Advanced Development auxiliarY is a Windows desktop assistant for Spanish (Spain)
+and English (US). Type commands or use Windows speech input. A-D-Y starts with
+the microphone off. No SAO Utils or global keyboard hook is required.
 
-IMPORTANT!!!!
+## Run on Windows
 
-This program is suposed to be used along with SAO Utils, in which you have to assign Ctrl+Alt+Shift+U as
-the shortcut to open/close its interface.
+Use a writable checkout on 64-bit Windows with [uv](https://docs.astral.sh/uv/).
+In PowerShell at the repository root, run
 
-But even if you don't want to use SAO Utils, this code should work absolutely fine, but be careful if you have
-assigned the shortcut mentioned before, as ADY will use that shortcut.
+```powershell
+uv sync --locked --no-build
+uv run --locked python -m ady
+```
 
--------------------------------------------------------------------------------------------------------------------
+The project pins Python 3.13. After setup, you can also run
+`.\.venv\Scripts\pythonw.exe launch.pyw` without a console. Closing the
+window keeps the assistant in the system tray when available. Choose **Quit**
+from the tray to stop it. A second launch leaves the running instance alone.
 
-EVEN MORE IMPORTANT!!!!
+## Voice and privacy
 
-Right now, with the lastest release, I modified part of the code (as well as added new code (a lot of it)), so A-D-Y 
-has her own interface, and now she does *NOT* use SAO Utils at all.
+- Type a command and press Enter to use text mode. Local commands work offline.
+  Google searches send the query to your browser. Shortcuts run their target apps.
+- **Speak** uses Windows dictation for one command. Windows may send audio to
+  Microsoft. Check microphone permissions, online speech recognition and the
+  speech pack for the selected language in Windows Settings. Replies use an
+  installed Windows voice. If speech is unavailable, use the text field.
+- Background listening is off at every launch. Enable it to listen locally for
+  “Hey ADY” or “Oye Adi”. Pause until the listening cue, then speak the command.
+  A wake match starts dictation. The microphone can remain active while the
+  window is hidden. Uncheck the option or quit to stop it.
+- Power, restart, sleep and lock requests open a confirmation dialog with **No**
+  selected. Media, volume, search and configured shortcut commands act immediately.
 
-NOTE: The interface is still in a very early stage, so don't expect it to be too fancy ;)
+## Commands / Comandos
 
--------------------------------------------------------------------------------------------------------------------
+| English | Español |
+| --- | --- |
+| What time is it? | ¿Qué hora es? |
+| Tell me the date | Dime la fecha |
+| Play music / hit pause | Pon música / para la música |
+| Next song / previous song | Siguiente canción / canción anterior |
+| Set volume to 30 | Pon el volumen a 30 |
+| Increase volume by 5 | Sube el volumen 5 |
+| Mute / unmute | Quita el sonido / vuelve a poner el sonido |
+| Calculate 6 times 7 | Calcula seis por siete |
+| Search Google Madrid | Busca en Google Madrid |
+| Open Editor | Abre Editor |
+| Switch to Spanish | Cambia a inglés |
+| Lock the computer | Bloquea el equipo |
+| Shut yourself down | Apágate |
 
-Before you run A-D-Y, make sure you have installed this python libraries:
+Play and pause use the same media toggle. For **Open Editor**, create
+`programs\Editor.lnk` inside the checkout. Only add shortcuts you trust.
+Search, open and calculate can also ask for a second input. Use **Cancel** to
+discard the prompt. Calculations support parentheses, powers, roots and basic
+arithmetic. Use digits for large numbers.
 
-· pystray
+## Settings and migration
 
-· PyAudio
+The app reads the legacy `config.ini` until you change the language or Caps Lock
+options. Changes go to a local `settings.ini` beside it. Remove that local file
+while the app is closed to reset preferences. The former installer, SetVol
+executable, online text-to-speech and separate language implementations are retired.
+Use the new environment even if the old assistant was installed globally.
 
-· Pygame
+## Uso en español
 
-· wmi
+En Windows de 64 bits, ejecuta los dos comandos de PowerShell indicados arriba.
+Escribe una orden y pulsa Intro o selecciona **Hablar**. Instala el paquete de
+voz correspondiente en Windows. El dictado puede enviar audio a Microsoft.
+La escucha en segundo plano está desactivada al iniciar. Si la activas, di
+«Oye Adi», espera la señal y da la orden. La activación se detecta localmente.
+Al cerrar la ventana, la escucha puede seguir activa en la bandeja del sistema.
+Desmarca la opción o elige **Salir** para detenerla.
 
-· SpeechRecognition
+El icono de la bandeja permite cambiar el idioma y los avisos de Bloq Mayús.
+Para abrir un programa, crea un acceso directo de confianza en
+`programs\Editor.lnk` y di «Abre Editor». Las órdenes de apagado, reinicio,
+suspensión y bloqueo requieren confirmación.
 
-· gTTS
+## Development
 
-· playsound==1.2.2 --> DO *NOT* UPDATE, latter versions don't work
+```powershell
+uv run ruff check .
+uv run ruff format --check .
+uv run python -m pytest -q
+```
 
-· pynput
-
-· Pillow
-
-· keyboard
-
-· psutil
-
-If you want to install them automatically, you can use INSTALL_DEPENDENCIES.PY
-
-Or, if you want to check them manually, you have the list in DEPENDENCIES.TXT
-
--------------------------------------------------------------------------------------------------------------------
-
-IMPORTANTE!!!!
-
-Este programa está pensado para ser usado junto con SAO Utils, donde tendrás que tener asignado Ctrl+Alt+Shift+U
-como atajo de teclado para abrir/cerrar su interfaz.
-
-Aunque, si no quieres utilizar SAO Utils, este programa debería funcionar perfectamente y sin problemas. Pero
-ten cuidado, ya que si tienes asignado el atajo anteriormente mencionado, ADY lo usará y hará lo que sea que haga ese
-atajo.
-
--------------------------------------------------------------------------------------------------------------------
-
-AÚN MÁS IMPORTANTE!!!!
-
-En este momento, con la última versión, he modificado parte del código (además de haber añadido nuevo código (mucho)), 
-por lo que A-D-Y tiene su propia interfaz, y ahora *NO* utiliza SAO Utils para absolutamente nada.
-
-NOTA: La interfaz está todavía bastante verde, así que no esperes que sea demasiado sofisticada ;)
-
--------------------------------------------------------------------------------------------------------------------
-
-Antes de ejecutar A-D-Y, asegúrate de tener instaladas estas librerías de python:
-
-· pystray
-
-· PyAudio
-
-· Pygame
-
-· wmi
-
-· SpeechRecognition
-
-· gTTS
-
-· playsound==1.2.2 --> *NO* ACTUALIZAR, las últimas versiones no funcionan
-
-· pynput
-
-· Pillow
-
-· keyboard
-
-· psutil
-
-Si quieres instalarlas automáticamente, puedes usar INSTALL_DEPENDENCIES.PY
-
-O, si prefieres comprobarlas manualmente, tienes la lista en DEPENDENCIES.TXT
+Tests run Qt offscreen and simulate recognition, media, volume and launch actions.
+They do not require a live microphone. The Windows workflow repeats these checks.
+Command parsing lives in `ady/commands.py`, speech in `ady/speech.py`, the UI in
+`ady/desktop.py` and Windows actions in `ady/windows.py`.
